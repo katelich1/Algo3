@@ -13,9 +13,16 @@ vector<int> felicidades; // felicidades[0]=la felicidad de recibir 1 carta favor
 // al i-esimo jugador le puedo dar x cartas favoritas: con x entre 0 y min(j,k) 
 // entonces d[i][j]= entre todos los x posibles, el max(dp[i-1][j-x] + hx) //al resto de jugadores (i-1) le quedan j-x cartas disponibles, porque le di x cartas al jugador i, entonces sume la alegria de las x cartas favoritas
 
+
 // correccion: No importa el orden de las cartas ni cuáles son, solo cuántas veces aparece cada número 𝑓𝑗 en el mazo (por eso la pista de los profes)
-// Para cada valor favorito 𝑓, contar cuántos jugadores lo tienen (𝑚) y cuántas cartas con ese número hay (𝑐).
+// Para cada valor favorito 𝑓, contar cuántos jugadores lo tienen (repetido) y cuántas cartas con ese número hay (disponibles).
 // se resuelve agrupando por numero fav
+// voy a iterar con un for para cada carta favorita, resolver un subproblema de dp[repetido][disponibles] y sumarlo a la respuesta total global, no me interesan las cartas que no son favoritas
+
+para cada numero en favoritos:
+    repetido = apariciones(numero, favoritos) //cuantos jugadores tienen ese numero como favorito
+    disponibles = apariciones(numero, cartas)
+puedo repartiro como maximo min(cartas_disponibles, repetido*k) entre los repetido jugadores que tienen ese fav. Tomo min porque no puedo repartir mas cartas de las disponibles
 
 
 int maxima_alegria(int n,int k){
