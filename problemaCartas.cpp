@@ -9,7 +9,7 @@ vector<int> cartas; // todas las cartas
 vector<int> favoritas; // favoritas[0]= la carta favorita del 1er jugador
 vector<int> felicidades; // felicidades[0]=la felicidad de recibir 1 carta favorita
 
-//dp[i][j]=maxima alegria hasta los primeros i jugadores repartiendo j cartas en total
+//dp[i][j]=maxima alegria hasta los primeros i jugadores con misma carta favorita, repartiendo j cartas favortitas
 // al i-esimo jugador le puedo dar x cartas favoritas: con x entre 0 y min(j,k) 
 // entonces d[i][j]= entre todos los x posibles, el max(dp[i-1][j-x] + hx) //al resto de jugadores (i-1) le quedan j-x cartas disponibles, porque le di x cartas al jugador i, entonces sume la alegria de las x cartas favoritas
 
@@ -18,6 +18,7 @@ vector<int> felicidades; // felicidades[0]=la felicidad de recibir 1 carta favor
 // Para cada valor favorito 𝑓, contar cuántos jugadores lo tienen (repetido) y cuántas cartas con ese número hay (disponibles).
 // se resuelve agrupando por numero fav
 // voy a iterar con un for para cada carta favorita, resolver un subproblema de dp[repetido][disponibles] y sumarlo a la respuesta total global, no me interesan las cartas que no son favoritas
+// la iteracion y acumulacion de alegria la hago en MAIN
 
 para cada numero en favoritos:
     repetido = apariciones(numero, favoritos) //cuantos jugadores tienen ese numero como favorito
@@ -55,10 +56,12 @@ favoritas.resize(n);
 for (i=0;i<n;i++){
   cin<<favoritas[i];
 }
-felicidades.resize(k);
-for (i=0;i<k;i++){
+felicidades.resize(k+1);
+felicidades[0]=0;
+for (i=1;i<=k;i++){
   cin<<felicidades[i];
 } 
+long long alegria_total =0;
 cout<< maxima_alegria(n,k)<< "\n";
 return 0; 
 }
