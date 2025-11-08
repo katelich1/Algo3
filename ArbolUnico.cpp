@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 #include <vector>
 #include <queue>
-# include <map >
+#include <map>
 #include <algorithm> 
 using namespace std; 
 
@@ -38,6 +38,8 @@ void union_sets(int a, int b) {
 
 //kruskal devuelve la tupla (mapa de aristas,K,cant_operaciones)
 tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (long long n, map<long long,vector<tuple<long long, long long>>>& aristas, long long op){
+  parent.resize(n);
+  size.resize(n);
   long long k=0;
   for (int i=0;i<n;i++){
   make_set(i);
@@ -47,18 +49,20 @@ tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (l
 
   for ( auto it = aristas.begin (); it != aristas.end (); ++it ) {
     long long peso = it->first;
-    long long nodo1 = get<0>(it->second);
-    long long nodo2 = get<1>(it->second);
-    if (find_set(nodo1)!=find_set(nodo2)){ //sigo pseudocodigo del cormen
-      aristas_AGM[peso].push_back(make_tuple(nodo1,nodo2))); // si no funciona poner llaves asi({peso, ... })
-      k+=peso;
-      union_sets(nodo1,nodo2);
-    } else {
-      peso+=1;
-      op+=1;
+    for (auto& arista : it.second) {
+      long long nodo1 = get<0>(arista);
+      long long nodo2 = get<1>(arista);
+      if (find_set(nodo1)!=find_set(nodo2)){ //sigo pseudocodigo del cormen
+        aristas_AGM[peso].push_back(arista); 
+        k+=peso;
+        union_sets(nodo1,nodo2);
+      } else {
+        peso+=1;
+        op+=1;
+      }
     }
   }
-  return tuple<make_tuple(aristas_AGM,k,op)>;
+  return make_tuple(aristas_AGM,k,op);
 }
 
 
