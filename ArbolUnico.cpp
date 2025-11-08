@@ -37,7 +37,7 @@ void union_sets(long long a, long long b) {
 
 
 //kruskal devuelve la tupla (mapa de aristas,K,cant_operaciones)
-tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (long long n, map<long long,vector<tuple<long long, long long>>>& aristas, long long op){
+tuple<map<long long, vector<tuple<long long, long long>>>, long long, long long> kruskal (long long n, map<long long,vector<tuple<long long, long long>>>& aristas, long long op){
   parent.resize(n);
   sz.resize(n);
   long long k=0;
@@ -81,7 +81,7 @@ for (long long i=0; i<m ; i++) { //agrego cada arista
   long long nodo2;
   long long peso;
   cin>> nodo1 >> nodo2 >> peso ;
-  aristas[peso].push_back(make_tuple(nodo1,nodo2));
+  aristas[peso].push_back(make_tuple(nodo1-1,nodo2-1)); //indexacion desde 0
 }
   
 long long res = get<2>(kruskal(n, aristas,0));
