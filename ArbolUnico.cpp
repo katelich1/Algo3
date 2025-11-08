@@ -36,21 +36,29 @@ void union_sets(int a, int b) {
 }
 
 
-
-//vector<vector<tuple<long long, long long>>> init(long long n){  //creo grafo a partir de nodos
-//    vector<vector<tuple<long long, long long>>> grafo(n); 
-//    return grafo;
-//}
-
-// .pop_back (); elimina el ultimo de la lista
-// .pop_front();
-//kruskal devuelve la tupla (mapa de aristas,K)
-tuple<map<long long,tuple<long long, long long>>, long long> kruskal (map<long long,tuple<long long, long long>>& aristas){
-  int i=0;
-  while (i<grafo.size()) {
-    
-    
+//kruskal devuelve la tupla (mapa de aristas,K,cant_operaciones)
+tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (long long n, map<long long,vector<tuple<long long, long long>>>& aristas, long long op){
+  long long k=0;
+  for (int i=0;i<n;i++){
+  make_set(i);
   }
+  
+  map<long long, vector<tuple<long long, long long>>> aristas_AGM;
+
+  for ( auto it = aristas.begin (); it != aristas.end (); ++it ) {
+    long long peso = it->first;
+    long long nodo1 = get<0>(it->second);
+    long long nodo2 = get<1>(it->second);
+    if (find_set(nodo1)!=find_set(nodo2)){ //sigo pseudocodigo del cormen
+      aristas_AGM.insert(peso,make_tuple(nodo1,nodo2)); // si no funciona poner llaves asi({peso, ... })
+      k+=peso;
+      union_sets(nodo1,nodo2);
+    } else {
+      peso+=1;
+      op+=1;
+    }
+  }
+  return make_tuple(aristas_AGM,k,op);
 }
 
 
@@ -61,20 +69,18 @@ long long n, m;
 cin>> n >> m ;
   
 //no me va a interesar mucho el grafo en si como lista enlazada, sino poder ver y trabajar en las aristas, los nodos serán los mismos
-//vector<vector<tuple<long long, long long>>> G = init(n); //inicializo grafo 
 
-
- // {peso1: (nodo1,nodo2) , peso2: (nodo1,nodo3), ... } con peso1<=peso2<=... 
-map<long long,tuple<long long, long long>> aristas;
+ // {peso1: [(nodo1,nodo2),(nodo4,noo7)] , peso2: [(nodo1,nodo3)], ... } con peso1<=peso2<=... 
+map<long long,vector<tuple<long long, long long>>> aristas;
 for (long long i=0; i<m ; i++) { //agrego cada arista
   long long nodo1;
   long long nodo2;
   long long peso;
   cin>> nodo1 >> nodo2 >> peso ;
-  map.insert(peso,make_tuple(nodo1,nodo2));
+  map.insert(peso,vector<make_tuple(nodo1,nodo2)>);
 }
   
-long long res = ;
+long long res = get<2>(kruskal(n, aristas,0));
 cout >>res;
 return 0; 
 }
