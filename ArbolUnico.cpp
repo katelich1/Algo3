@@ -50,7 +50,7 @@ tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (l
     long long nodo1 = get<0>(it->second);
     long long nodo2 = get<1>(it->second);
     if (find_set(nodo1)!=find_set(nodo2)){ //sigo pseudocodigo del cormen
-      aristas_AGM.insert(peso,make_tuple(nodo1,nodo2)); // si no funciona poner llaves asi({peso, ... })
+      aristas_AGM[peso].push_back(make_tuple(nodo1,nodo2))); // si no funciona poner llaves asi({peso, ... })
       k+=peso;
       union_sets(nodo1,nodo2);
     } else {
@@ -58,7 +58,7 @@ tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (l
       op+=1;
     }
   }
-  return make_tuple(aristas_AGM,k,op);
+  return tuple<make_tuple(aristas_AGM,k,op)>;
 }
 
 
@@ -77,10 +77,10 @@ for (long long i=0; i<m ; i++) { //agrego cada arista
   long long nodo2;
   long long peso;
   cin>> nodo1 >> nodo2 >> peso ;
-  map.insert(peso,vector<make_tuple(nodo1,nodo2)>);
+  aristas[peso].push_back(make_tuple(nodo1,nodo2));
 }
   
 long long res = get<2>(kruskal(n, aristas,0));
-cout >>res;
+cout << res;
 return 0; 
 }
