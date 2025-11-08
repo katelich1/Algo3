@@ -8,29 +8,29 @@
 using namespace std; 
 
 //DISJOIN SET
-// Se requieren dos arrays: parent[] y size[]
-// size[v] almacena el número de elementos en el conjunto representado por v.
-std::vector<int> parent;
-std::vector<int> size;
-void make_set(int v) {
+// Se requieren dos arrays: parent[] y sz[]
+// sz[v] almacena el número de elementos en el conjunto representado por v.
+std::vector<long long> parent;
+std::vector<long long> sz;
+void make_set(long long v) {
   parent[v] = v;
-  size[v] = 1;
+  sz[v] = 1;
 }
-int find_set(int v) {
+long long find_set(long long v) {
 // 1. Compresión de Trayectoria
   if (v == parent[v])
     return v;
   return parent[v] = find_set(parent[v]);
 }
-void union_sets(int a, int b) {
+void union_sets(long long a, long long b) {
   a = find_set(a);
   b = find_set(b);
   if (a != b) {
 // 2. Unión por Tamaño: Adjuntar el árbol más pequeño al más grande
-    if (size[a] < size[b]){
+    if (sz[a] < sz[b]){
       std::swap(a, b); // Asegura que 'a' es el representante del conjunto más grande
       parent[b] = a; // El conjunto más pequeño (b) se une a 'a'
-      size[a] += size[b]; // Se actualiza el tamaño del nuevo conjunto (a)
+      sz[a] += sz[b]; // Se actualiza el tamaño del nuevo conjunto (a)
     }  
   }  
 }
@@ -39,9 +39,9 @@ void union_sets(int a, int b) {
 //kruskal devuelve la tupla (mapa de aristas,K,cant_operaciones)
 tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (long long n, map<long long,vector<tuple<long long, long long>>>& aristas, long long op){
   parent.resize(n);
-  size.resize(n);
+  sz.resize(n);
   long long k=0;
-  for (int i=0;i<n;i++){
+  for (long long i=0;i<n;i++){
   make_set(i);
   }
   
@@ -49,7 +49,7 @@ tuple<map<long long,vector<tuple<long long, long long>>> , long long> kruskal (l
 
   for ( auto it = aristas.begin (); it != aristas.end (); ++it ) {
     long long peso = it->first;
-    for (auto& arista : it.second) {
+    for (auto& arista : it->second) {
       long long nodo1 = get<0>(arista);
       long long nodo2 = get<1>(arista);
       if (find_set(nodo1)!=find_set(nodo2)){ //sigo pseudocodigo del cormen
